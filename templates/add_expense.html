@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Add Expense - Smart Expense Tracker (Lumina){% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Log New Expense</h1>
+    <p>Record your transaction to keep your financial metrics updated.</p>
+  </div>
+  <a href="{{ url_for('view_expenses') }}" class="btn btn-outline">
+    <i class="fa-solid fa-list-ul"></i> View All Expenses
+  </a>
+</div>
+
+<div class="form-card">
+  <form method="POST">
+    <div class="form-grid">
+      <div class="field">
+        <label><i class="fa-solid fa-indian-rupee-sign"></i> Amount (₹)</label>
+        <input type="number" step="0.01" min="0.01" name="amount" placeholder="e.g. 450.00" required>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-solid fa-layer-group"></i> Category</label>
+        <select name="category" required>
+          <option value="" disabled selected>Select Category</option>
+          {% for cat in categories %}
+          <option value="{{ cat }}">{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label><i class="fa-solid fa-credit-card"></i> Payment Method</label>
+        <select name="payment_method">
+          <option value="UPI">UPI / GPay / PhonePe</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
+          <option value="Net Banking">Net Banking</option>
+          <option value="Cash">Cash</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-regular fa-calendar-days"></i> Transaction Date</label>
+        <input type="date" name="date" value="{{ today }}" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label><i class="fa-regular fa-note-sticky"></i> Description / Merchant</label>
+      <input type="text" name="description" placeholder="e.g. Grocery shopping at D-Mart">
+    </div>
+
+    <div style="margin-top: 10px;">
+      <button class="btn btn-purple" type="submit">
+        <i class="fa-solid fa-check"></i> Save Expense
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

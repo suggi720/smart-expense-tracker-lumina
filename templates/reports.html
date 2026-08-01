@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Financial Reports - Smart Expense Tracker (Lumina){% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Financial Analytics & Reports</h1>
+    <p>Monthly and yearly spending summaries with downloadable exports.</p>
+  </div>
+  <div style="display: flex; gap: 10px;">
+    <a href="{{ url_for('download_report', fmt='pdf', period=period) }}" class="btn btn-outline">
+      <i class="fa-solid fa-file-pdf" style="color: var(--accent-rose);"></i> Download PDF
+    </a>
+    <a href="{{ url_for('download_report', fmt='excel', period=period) }}" class="btn btn-outline">
+      <i class="fa-solid fa-file-excel" style="color: var(--accent-emerald);"></i> Download Excel
+    </a>
+  </div>
+</div>
+
+<div class="tabs">
+  <a href="{{ url_for('reports', period='monthly') }}" class="{{ 'active' if period == 'monthly' }}">Monthly Summary</a>
+  <a href="{{ url_for('reports', period='yearly') }}" class="{{ 'active' if period == 'yearly' }}">Yearly Summary</a>
+</div>
+
+<div class="panel">
+  <h3><i class="fa-solid fa-chart-pie" style="color: var(--accent-gold);"></i> Category Spending Breakdown</h3>
+  {% if breakdown %}
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th style="text-align:right">Total Spent</th>
+        <th style="text-align:right">% Share</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in breakdown %}
+      <tr>
+        <td><span class="tag">{{ b['category'] }}</span></td>
+        <td style="text-align:right; font-weight: 600;">₹{{ "%.2f"|format(b['total']) }}</td>
+        <td style="text-align:right">
+          <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px;">
+            <span>{{ b['pct'] }}%</span>
+            <div style="width: 80px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden;">
+              <div style="width: {{ b['pct'] }}%; height: 100%; background: var(--accent-primary);"></div>
+            </div>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+      <tr style="background: rgba(255,255,255,0.03);">
+        <td><strong>Grand Total Outflow</strong></td>
+        <td style="text-align:right"><strong style="color: var(--accent-gold); font-size: 16px;">₹{{ "%.2f"|format(grand_total) }}</strong></td>
+        <td style="text-align:right"><strong>100%</strong></td>
+      </tr>
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--text-muted); text-align: center; padding: 40px 0;">
+    No expense data available for this report period.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

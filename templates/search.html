@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Search & Filter - Smart Expense Tracker (Lumina){% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Search & Filter Expenses</h1>
+    <p>Locate specific transactions using keywords, date ranges, or categories.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <form method="GET" action="{{ url_for('search_expenses') }}">
+    <div class="search-bar">
+      <input type="text" name="q" value="{{ keyword }}" placeholder="Search description..." style="flex: 1; min-width: 200px;">
+      
+      <select name="category" style="min-width: 160px;">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+        <option value="{{ cat }}" {{ 'selected' if category == cat }}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+
+      <input type="date" name="from" value="{{ date_from }}" title="From Date" style="min-width: 140px;">
+      <input type="date" name="to" value="{{ date_to }}" title="To Date" style="min-width: 140px;">
+
+      <button type="submit" class="btn btn-purple">
+        <i class="fa-solid fa-magnifying-glass"></i> Filter
+      </button>
+      <a href="{{ url_for('search_expenses') }}" class="btn btn-outline">Reset</a>
+    </div>
+  </form>
+
+  {% if results %}
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Payment Method</th>
+        <th style="text-align:right">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in results %}
+      <tr>
+        <td style="color: var(--text-muted); font-size: 13px;">{{ e['date'] }}</td>
+        <td style="font-weight: 500;">{{ e['description'] or '-' }}</td>
+        <td><span class="tag">{{ e['category'] }}</span></td>
+        <td style="color: var(--text-muted); font-size: 13px;">{{ e['payment_method'] or 'N/A' }}</td>
+        <td style="text-align:right" class="amt-neg">- ₹{{ "%.2f"|format(e['amount']) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:var(--text-muted); text-align: center; padding: 40px 0;">
+    No matching expenses found for the specified criteria.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Themes - Smart Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Color Themes Gallery</h1>
+    <p>Choose your preferred color palette for your finance workspace</p>
+  </div>
+</div>
+
+<div class="theme-grid">
+
+  <!-- 1. Royal Purple & Gold -->
+  <div class="theme-card" data-theme-name="royal" onclick="switchTheme('royal')">
+    <span class="active-badge">Active Theme</span>
+    <h3>🔮 Royal Purple & Gold</h3>
+    <p>Premium dark violet and rich gold accents with a soft lavender canvas.</p>
+    <div class="theme-swatches">
+      <div class="swatch-circle" style="background: #3B0764;" title="Primary Dark"></div>
+      <div class="swatch-circle" style="background: #6B21A8;" title="Primary Accent"></div>
+      <div class="swatch-circle" style="background: #D4AF37;" title="Gold Accent"></div>
+      <div class="swatch-circle" style="background: #FAF7FC;" title="Background"></div>
+    </div>
+  </div>
+
+  <!-- 2. Ocean Sapphire & Cyan -->
+  <div class="theme-card" data-theme-name="ocean" onclick="switchTheme('ocean')">
+    <span class="active-badge">Active Theme</span>
+    <h3>🌊 Ocean Sapphire & Cyan</h3>
+    <p>Refreshing deep blue, electric cyan, and clean sky blue highlights.</p>
+    <div class="theme-swatches">
+      <div class="swatch-circle" style="background: #0F172A;" title="Primary Dark"></div>
+      <div class="swatch-circle" style="background: #0284C7;" title="Primary Blue"></div>
+      <div class="swatch-circle" style="background: #06B6D4;" title="Cyan Accent"></div>
+      <div class="swatch-circle" style="background: #F0F9FF;" title="Background"></div>
+    </div>
+  </div>
+
+  <!-- 3. Emerald Mint & Jade -->
+  <div class="theme-card" data-theme-name="emerald" onclick="switchTheme('emerald')">
+    <span class="active-badge">Active Theme</span>
+    <h3>🌿 Emerald Mint & Jade</h3>
+    <p>Vibrant natural greens, emerald gradients, and fresh mint background.</p>
+    <div class="theme-swatches">
+      <div class="swatch-circle" style="background: #064E3B;" title="Forest Dark"></div>
+      <div class="swatch-circle" style="background: #059669;" title="Emerald Green"></div>
+      <div class="swatch-circle" style="background: #10B981;" title="Mint Accent"></div>
+      <div class="swatch-circle" style="background: #F0FDF4;" title="Background"></div>
+    </div>
+  </div>
+
+  <!-- 4. Midnight Cyber Dark -->
+  <div class="theme-card" data-theme-name="midnight" onclick="switchTheme('midnight')">
+    <span class="active-badge">Active Theme</span>
+    <h3>🌙 Midnight Cyber Dark</h3>
+    <p>Sleek modern dark mode with neon indigo, rose, and slate card styling.</p>
+    <div class="theme-swatches">
+      <div class="swatch-circle" style="background: #090D16;" title="Midnight Base"></div>
+      <div class="swatch-circle" style="background: #6366F1;" title="Neon Indigo"></div>
+      <div class="swatch-circle" style="background: #F43F5E;" title="Rose Accent"></div>
+      <div class="swatch-circle" style="background: #0F172A;" title="Background"></div>
+    </div>
+  </div>
+
+  <!-- 5. Sunset Coral & Amber -->
+  <div class="theme-card" data-theme-name="sunset" onclick="switchTheme('sunset')">
+    <span class="active-badge">Active Theme</span>
+    <h3>🌅 Sunset Coral & Amber</h3>
+    <p>Warm crimson, energetic rose, and golden glowing highlights.</p>
+    <div class="theme-swatches">
+      <div class="swatch-circle" style="background: #4C0519;" title="Crimson Dark"></div>
+      <div class="swatch-circle" style="background: #E11D48;" title="Coral Red"></div>
+      <div class="swatch-circle" style="background: #F59E0B;" title="Amber Glow"></div>
+      <div class="swatch-circle" style="background: #FFF1F2;" title="Background"></div>
+    </div>
+  </div>
+
+  <!-- 6. Rose Gold & Pink -->
+  <div class="theme-card" data-theme-name="rose" onclick="switchTheme('rose')">
+    <span class="active-badge">Active Theme</span>
+    <h3>🌸 Rose Gold & Pink</h3>
+    <p>Elegant dark magenta, soft pink highlights, and warm pastel blush canvas.</p>
+    <div class="theme-swatches">
+      <div class="swatch-circle" style="background: #701A75;" title="Magenta Dark"></div>
+      <div class="swatch-circle" style="background: #DB2777;" title="Rose Pink"></div>
+      <div class="swatch-circle" style="background: #F43F5E;" title="Pink Accent"></div>
+      <div class="swatch-circle" style="background: #FFF5F7;" title="Background"></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

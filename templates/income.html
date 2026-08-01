@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Income Tracker - Smart Expense Tracker (Lumina){% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Income Tracker</h1>
+    <p>Monitor salary, freelance earnings, investments, and other inflows.</p>
+  </div>
+  <div class="stat-card income" style="padding: 12px 20px; border-radius: var(--radius-md); display: inline-flex; align-items: center; gap: 12px;">
+    <span class="label" style="margin: 0;">Total Earned:</span>
+    <span class="value" style="font-size: 20px;">₹{{ "%.2f"|format(total) }}</span>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="form-card" style="max-width: 100%;">
+    <h3 style="font-family: var(--font-display); font-size: 18px; margin-bottom: 20px; color: #FFFFFF;">
+      <i class="fa-solid fa-circle-plus" style="color: var(--accent-emerald);"></i> Add New Income Source
+    </h3>
+    <form method="POST">
+      <div class="field">
+        <label><i class="fa-solid fa-indian-rupee-sign"></i> Amount (₹)</label>
+        <input type="number" step="0.01" min="0.01" name="amount" placeholder="e.g. 75000.00" required>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-solid fa-building-columns"></i> Source</label>
+        <input type="text" name="source" placeholder="e.g. Monthly Salary / Freelance / Investment" required>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-regular fa-calendar-days"></i> Received Date</label>
+        <input type="date" name="date" value="{{ today }}" required>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-regular fa-note-sticky"></i> Notes / Reference</label>
+        <input type="text" name="notes" placeholder="e.g. Client payout / Bonus">
+      </div>
+
+      <button class="btn btn-purple" type="submit" style="width: 100%; margin-top: 10px;">
+        <i class="fa-solid fa-plus"></i> Record Income
+      </button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3><i class="fa-solid fa-wallet" style="color: var(--accent-emerald);"></i> Income History</h3>
+    {% if records %}
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Source</th>
+          <th style="text-align:right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td style="color: var(--text-muted); font-size: 13px;">{{ r['date'] }}</td>
+          <td style="font-weight: 500;">{{ r['source'] }}</td>
+          <td style="text-align:right" class="amt-pos">+ ₹{{ "%.2f"|format(r['amount']) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--text-muted); text-align: center; padding: 30px 0;">
+      No income records yet. Log your first earnings on the left.
+    </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

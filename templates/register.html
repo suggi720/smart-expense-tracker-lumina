@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Account - Smart Expense Tracker (Lumina)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-left">
+    <div class="logo-mark">L</div>
+    <h1>Start your financial intelligence journey today.</h1>
+    <p>Create a free secure account to unlock personal finance dashboards, automated reports, and budget enforcement.</p>
+  </div>
+
+  <div class="auth-right">
+    <h2>Create Account</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">
+          <i class="fa-solid {{ 'fa-circle-check' if category == 'success' else 'fa-triangle-exclamation' }}"></i>
+          <span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+      <div class="field">
+        <label><i class="fa-regular fa-user"></i> Full Name</label>
+        <input type="text" name="name" placeholder="John Doe" required>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-regular fa-envelope"></i> Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label><i class="fa-solid fa-lock"></i> Password</label>
+        <input type="password" name="password" placeholder="Create a strong password" required>
+      </div>
+
+      <button class="btn btn-gold" type="submit">
+        <i class="fa-solid fa-user-plus"></i> Register Account
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      Already have an account? <a href="{{ url_for('login') }}">Sign In</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>
